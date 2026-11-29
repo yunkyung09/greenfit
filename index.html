@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GREEN FIT(그린핏)</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <script defer src="vendor/chartjs/chart.umd.min.js"></script>
+  <script defer src="js/data-loader.js"></script>
+  <script defer src="vendor/leaflet/leaflet.js"></script>
+  <script defer src="js/map.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="hero__team">AIDO(아이두)</p>
+      <h1>GREEN FIT(그린핏)</h1>
+      <p>근처 원하는 공원을 알려드려요!</p>
+    </div>
+  </header>
+  <main class="page-shell">
+    <div id="app-error" class="app-error" role="alert" hidden></div>
+    <section class="explorer-layout" aria-label="공원 키워드와 지도 탐색">
+    <section class="keyword-filter" aria-labelledby="keyword-filter-title">
+      <div class="keyword-filter__heading">
+        <div>
+          <p class="keyword-filter__eyebrow">나에게 맞는 공원 찾기</p>
+          <h2 id="keyword-filter-title">원하는 시설 키워드를 골라보세요</h2>
+          <p>여러 개를 고르면 선택한 시설을 모두 갖춘 공원만 보여드려요.</p>
+        </div>
+        <button type="button" class="keyword-filter__reset" id="keyword-filter-reset" hidden>선택 초기화</button>
+      </div>
+      <div class="keyword-filter__chips" id="keyword-filter-chips" aria-label="공원 시설 키워드"></div>
+      <p class="keyword-filter__result" id="keyword-filter-result" role="status" aria-live="polite"></p>
+    </section>
+      <article class="component component--map-p" id="component-map-p-01" data-instance-code="MAP-P-01">
+        <header class="component__header">
+          <h2>시설 위치 지도</h2>
+        </header>
+        <p class="component__description">장소 위치와 정보를 지도에서 확인합니다. 생성 후 마커 모양, 필터, 상세 정보와 다른 결과의 연결도 추가할 수 있습니다.</p>
+        <div class="component__content" id="content-map-p-01" aria-live="polite"></div>
+        <p class="component__message" id="message-map-p-01"></p>
+      </article>
+    </section>
+    <section class="component-grid" aria-label="공원 우선순위 결과">
+      <article class="component component--rank" id="component-rank-01" data-instance-code="RANK-01">
+        <header class="component__header">
+          <h2>적합한 공원 순위</h2>
+        </header>
+        <p class="component__description">적절한 공원을 보여드립니다.</p>
+        <div class="component__content" id="content-rank-01" aria-live="polite"></div>
+        <p class="component__message" id="message-rank-01"></p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p>데이터 파일: <code>data/data.csv</code> · 이 프로젝트는 Live Server에서 실행하세요.</p>
+  </footer>
+</body>
+</html>
